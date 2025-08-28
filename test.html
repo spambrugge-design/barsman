@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <title>Bild-test</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; font-size: 1.2em; }
+        #result { font-size: 2em; font-weight: bold; padding: 20px; border: 2px dashed #ccc; }
+        .success { color: #2E8B57; background-color: #f0fff0; }
+        .failure { color: #DC143C; background-color: #fff0f0; }
+        img { border: 2px solid black; margin-top: 20px; max-width: 100px; }
+    </style>
+</head>
+<body>
+
+    <h1>Testar att ladda bilden "gubbe.png"</h1>
+    <p>Resultatet av testet visas i rutan nedan:</p>
+    
+    <p id="result">Väntar...</p>
+
+    <p>Försöker visa bilden här:</p>
+    <img id="test-image" src="gubbe.png" alt="Testbild på gubbe">
+
+    <script>
+        const image = document.getElementById('test-image');
+        const resultEl = document.getElementById('result');
+
+        // Denna funktion körs OM bilden laddas korrekt
+        image.onload = function() {
+            resultEl.textContent = "SUCCÉ! Bilden 'gubbe.png' laddades korrekt.";
+            resultEl.className = 'success';
+        };
+
+        // Denna funktion körs OM bilden INTE kan hittas/laddas
+        image.onerror = function() {
+            resultEl.textContent = "FEL! Bilden 'gubbe.png' kunde INTE laddas.";
+            resultEl.className = 'failure';
+            alert("FEL: Webbläsaren kunde inte hitta 'gubbe.png'.\n\nDetta bekräftar att felet ligger i filnamnet (stavning, stor/liten bokstav, eller en dold .txt-ändelse) eller att filen inte är i exakt samma mapp.");
+        };
+    </script>
+
+</body>
+</html>
